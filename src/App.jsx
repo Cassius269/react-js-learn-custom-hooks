@@ -23,6 +23,7 @@ function App() {
   return (
     <>
       <h1>Hello world</h1>
+      <p>Les coordonnées de la souris sur la page</p>
       <ul>
         <li>X:{x} </li>
         <li>y: {y}</li>
