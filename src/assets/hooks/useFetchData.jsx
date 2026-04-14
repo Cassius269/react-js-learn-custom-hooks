@@ -1,22 +1,23 @@
 import { useEffect, useState } from "react";
 
-function useFetchRecipes() {
-  const [recipes, setRecipes] = useState([]);
+function useFetchData(url) {
+  const [data, setData] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
 
   // Récupérer les recettes
   useEffect(() => {
-    const getRecipes = async () => {
+    const getData = async () => {
+      let ignore = false;
       setError(null);
       try {
         setIsLoading(true);
-        const response = await fetch("https://www.restapi.fr/api/recipes");
+        const response = await fetch(url);
 
         if (response.ok) {
           const data = await response.json();
 
-          setRecipes(Array.isArray(data) ? data : [data]);
+          setData(Array.isArray(data) ? data : [data]);
         } else {
           setError("Oops, une erreur");
         }
@@ -24,15 +25,17 @@ function useFetchRecipes() {
         setIsLoading(false);
         setError(`Erreur: ${error.message}`);
       } finally {
-        setIsLoading(false);
+        if (!ignore) {
+          setIsLoading(false);
+        }
       }
     };
 
-    getRecipes();
-  }, []);
+    getData();
+  }, [url]);
 
   // Les valeurs à retourner par le hook personnalisé
-  return { recipes, isLoading, error };
+  return { data, isLoading, error };
 }
 
-export default useFetchRecipes;
+export default useFetchData;

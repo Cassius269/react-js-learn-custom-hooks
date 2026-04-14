@@ -1,10 +1,15 @@
 // import styles from "./assets/styles/App.module.css";
 // import useTrackMouse from "./assets/hooks/useTrackMouse";
-import useFetchRecipes from "./assets/hooks/useFetchRecipes";
+import useFetchData from "./assets/hooks/useFetchData";
 
 function App() {
   // Utilisation du hook personnalisé
-  const { recipes, isLoading, error } = useFetchRecipes();
+  const {
+    data: recipes,
+    isLoading,
+    error,
+  } = useFetchData("https://www.restapi.fr/api/recipes");
+
   return (
     <>
       <h1>Hello world</h1>
