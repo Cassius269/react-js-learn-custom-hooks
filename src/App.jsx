@@ -1,38 +1,10 @@
-import { useEffect, useState } from "react";
-import styles from "./assets/styles/App.module.css";
-import useTrackMouse from "./assets/hooks/useTrackMouse";
+// import styles from "./assets/styles/App.module.css";
+// import useTrackMouse from "./assets/hooks/useTrackMouse";
+import useFetchRecipes from "./assets/hooks/useFetchRecipes";
 
 function App() {
-  const [recipes, setRecipes] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState(null);
-
-  // Récupérer les recettes
-  useEffect(() => {
-    const getRecipes = async () => {
-      setError(null);
-      try {
-        setIsLoading(true);
-        const response = await fetch("https://www.restapi.fr/api/recipes");
-
-        if (response.ok) {
-          const data = await response.json();
-
-          setRecipes(Array.isArray(data) ? data : [data]);
-        } else {
-          setError("Oops, une erreur");
-        }
-      } catch (error) {
-        setIsLoading(false);
-        setError(`Erreur: ${error.message}`);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    getRecipes();
-  }, []);
-
+  // Utilisation du hook personnalisé
+  const [recipes, isLoading, error] = useFetchRecipes();
   return (
     <>
       <h1>Hello world</h1>
