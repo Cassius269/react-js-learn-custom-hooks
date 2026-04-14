@@ -15,9 +15,10 @@ function useFetchData(url) {
         const response = await fetch(url);
 
         if (response.ok) {
-          const data = await response.json();
-
-          setData(Array.isArray(data) ? data : [data]);
+          if (!ignore) {
+            const data = await response.json();
+            setData(Array.isArray(data) ? data : [data]);
+          }
         } else {
           setError("Oops, une erreur");
         }
