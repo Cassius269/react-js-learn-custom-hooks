@@ -32,7 +32,7 @@ function useFetchRecipes() {
   }, []);
 
   // Les valeurs à retourner par le hook personnalisé
-  return [recipes, isLoading, error];
+  return { recipes, isLoading, error };
 }
 
 export default useFetchRecipes;

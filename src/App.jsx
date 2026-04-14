@@ -4,7 +4,7 @@ import useFetchRecipes from "./assets/hooks/useFetchRecipes";
 
 function App() {
   // Utilisation du hook personnalisé
-  const [recipes, isLoading, error] = useFetchRecipes();
+  const { recipes, isLoading, error } = useFetchRecipes();
   return (
     <>
       <h1>Hello world</h1>
@@ -18,7 +18,7 @@ function App() {
         </ul>
       )}
 
-      {error ? <p>{error}</p> : ""}
+      {error && <p>{error}</p>}
     </>
   );
 }
